@@ -1,7 +1,7 @@
 {
   "name": "j.a.r.v.i.s.-interface",
   "version": "0.0.0",
-  "homepage": "https://your-username.github.io/j.a.r.v.i.s.-interface/",
+  "homepage": "https://jatinkanara21.github.io/j.a.r.v.i.s.-interface/",
   "type": "module",
   "scripts": {
     "dev": "vite",
