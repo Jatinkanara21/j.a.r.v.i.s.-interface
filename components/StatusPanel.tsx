@@ -35,7 +35,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({ logs, status }) => {
       >
         {logs.length === 0 && (
           <div className="text-cyan-900/50 italic opacity-50">
-            > Waiting for connection...
+            Waiting for connection...
           </div>
         )}
         
@@ -59,7 +59,7 @@ export const StatusPanel: React.FC<StatusPanelProps> = ({ logs, status }) => {
         {/* Blinking Cursor at bottom */}
         {status === ConnectionState.CONNECTED && (
             <div className="flex items-center text-cyan-500 animate-pulse mt-2">
-                <span className="mr-2">></span>
+                <span className="mr-2"></span>
                 <div className="w-2 h-4 bg-cyan-500"></div>
             </div>
         )}

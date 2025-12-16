@@ -7,7 +7,7 @@ const INPUT_SAMPLE_RATE = 16000;
 const OUTPUT_SAMPLE_RATE = 24000;
 
 export class GeminiLiveService {
-  private ai: GoogleGenAI;
+  private ai: GoogleGenAI | null = null;
   private sessionPromise: Promise<any> | null = null;
   private inputAudioContext: AudioContext | null = null;
   private outputAudioContext: AudioContext | null = null;
@@ -37,7 +37,6 @@ export class GeminiLiveService {
     this.statusCallback = statusCallback;
     this.logCallback = logCallback;
     this.visualizerCallback = visualizerCallback;
-    this.ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
   }
 
   public async connect() {
@@ -45,6 +44,15 @@ export class GeminiLiveService {
     this.logCallback('system', 'Initializing J.A.R.V.I.S. protocols...');
 
     try {
+      // Fetch ephemeral token
+      const tokenResponse = await fetch('/api/token');
+      if (!tokenResponse.ok) {
+        throw new Error('Failed to fetch ephemeral token');
+      }
+      const { token } = await tokenResponse.json();
+
+      this.ai = new GoogleGenAI({ apiKey: token });
+
       // Setup Audio Contexts
       this.inputAudioContext = new (window.AudioContext || (window as any).webkitAudioContext)({
         sampleRate: INPUT_SAMPLE_RATE,
